@@ -60,3 +60,10 @@ Unknown flags evaluate to `False` rather than raising, so a typo fails closed
 instead of silently enabling a feature. Pass a `FlagSet` to `evaluate` without
 a `"flag"` entry in the context and it raises `KeyError`, because there is no
 sensible flag to choose.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
